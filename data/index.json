@@ -1,8 +1,30 @@
 {
- "updated": "2026-11-16T08:25:06+00:00",
- "updatedLabel": "11/16 16:25",
- "count": 16,
+ "updated": "2026-11-23T08:20:14+00:00",
+ "updatedLabel": "11/23 16:20",
+ "count": 17,
  "days": [
+  {
+   "date": "2026-11-23",
+   "issue": 17,
+   "label": "第 017 期 · 2026 年 11 月 23 日",
+   "short": "11/23",
+   "headline": "崩盤週監控總分仍停在 61.4：L1 掉的 2.3 分原封不動搬進 L2，壓力正從折現率換回信用——10 年期週五已跌回 4.95%、<code>y10_5</code> 下次多半熄燈，<code>hy80</code> 只差 3bp",
+   "quantVer": "v2",
+   "composite": 61.4,
+   "dims": {
+    "L1": 47.1,
+    "L2": 82.6,
+    "L3": 53.2
+   },
+   "quadrant": {
+    "heat": 64.8,
+    "support": 46.8
+   },
+   "trigLit": 4,
+   "twHeat": 21.4,
+   "stage": 2.9,
+   "file": "data/2026-11-23.json"
+  },
   {
    "date": "2026-11-16",
    "issue": 16,

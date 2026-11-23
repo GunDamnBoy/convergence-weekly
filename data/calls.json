@@ -469,7 +469,10 @@
    "claim": "Anthropic 掛牌會點亮巨型 IPO 觸發器：megaipo 在 2026-11-30 前由 0 翻為 1",
    "judge": "<code>megaipo</code> state；2026-11-30 前翻為 1 即為 hit，未翻即為 miss",
    "deadline": "2026-11-30",
-   "status": "open"
+   "status": "hit",
+   "closed": "2026-11-23",
+   "closedIssue": 17,
+   "closeNote": "megaipo 於 asof 2026-11-23 翻為 1：Anthropic 11/18 以 83 美元定價（高於 70–78 區間）、11/19 掛牌，首日 +17%。"
   },
   {
    "id": "c016-3",
@@ -478,6 +481,36 @@
    "kind": "verdict",
    "claim": "10 年期這次守得住 5%：y10_5 在 2026-12-31 前不會由 1 翻回 0（現 5.10%），因為推升它的是實質利率與短端升息定價，不是通膨預期",
    "judge": "<code>y10_5</code> state；2026-12-31 前任一讀數由 1 翻為 0 即為 miss",
+   "deadline": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "id": "c017-1",
+   "opened": "2026-11-23",
+   "issue": 17,
+   "kind": "divergence",
+   "claim": "信用壓力會在年底前擴散到高收益整體：hy80 在 2026-12-31 前由 0 翻為 1（現 +77bp/3M），即使 y10_5 熄燈",
+   "judge": "<code>hy80</code> state；2026-12-31 前任一讀數翻為 1 即為 hit，未翻即為 miss",
+   "deadline": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "id": "c017-2",
+   "opened": "2026-11-23",
+   "issue": 17,
+   "kind": "verdict",
+   "claim": "這一輪是融資收縮不是違約：監控庫 stage 第 6 項（弱資質主體信用事件）在 2026-12-31 前不會點亮，即使 ccc12 維持 1",
+   "judge": "監控庫 <code>stage</code> checklist 第 6 項 state；2026-12-31 前由 0 變為點亮（含半格）即為 miss；無對應觸發器，判準取監控庫 checklist",
+   "deadline": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "id": "c017-3",
+   "opened": "2026-11-23",
+   "issue": 17,
+   "kind": "watch",
+   "claim": "台股熱度去槓桿後回不來：twheat 在 2026-12-31 前不會回到 30.6 以上（現 21.4）",
+   "judge": "監控庫 <code>twheat</code> 的值；2026-12-31 前任一讀數 >30.6 即為 miss；無對應觸發器，門檻為第 016 期讀數",
    "deadline": "2026-12-31",
    "status": "open"
   }
