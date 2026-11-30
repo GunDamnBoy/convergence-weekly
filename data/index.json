@@ -1,8 +1,30 @@
 {
- "updated": "2026-11-23T08:20:14+00:00",
- "updatedLabel": "11/23 16:20",
- "count": 17,
+ "updated": "2026-11-30T08:22:05+00:00",
+ "updatedLabel": "11/30 16:22",
+ "count": 18,
  "days": [
+  {
+   "date": "2026-11-30",
+   "issue": 18,
+   "label": "第 018 期 · 2026 年 11 月 30 日",
+   "short": "11/30",
+   "headline": "<code>y10_5</code> 熄、<code>hy80</code> 亮：上期押的「壓力從折現率換到信用」本週被燈號機械確認。那指一週 +6.7%，高收益利差一基點都沒收回——股價講的復原，信用不認帳",
+   "quantVer": "v2",
+   "composite": 63.3,
+   "dims": {
+    "L1": 50.1,
+    "L2": 85.1,
+    "L3": 53.2
+   },
+   "quadrant": {
+    "heat": 67.6,
+    "support": 46.8
+   },
+   "trigLit": 4,
+   "twHeat": 27.1,
+   "stage": 2.9,
+   "file": "data/2026-11-30.json"
+  },
   {
    "date": "2026-11-23",
    "issue": 17,

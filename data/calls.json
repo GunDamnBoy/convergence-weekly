@@ -86,7 +86,10 @@
    "claim": "AI 的投入產出量級差在可觀察期間內仍停留在敘事層：<code>cloudrev</code> 在 2026-11-30 前不會跌破 +45%（現 +54.0%）",
    "judge": "監控庫 <code>cloudrev</code> 欄位在 2026-11-30 前的值是否 <+45%",
    "deadline": "2026-11-30",
-   "status": "open"
+   "status": "hit",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "期限內 cloudrev 最後讀數 +63.3%（asof 2026-10-29），未跌破 +45%。"
   },
   {
    "id": "c004-3",
@@ -304,7 +307,10 @@
    "claim": "信用壓力在 2026-11-30 前不會擴散到高收益整體：hy80 不翻轉（現 +36bp/3M），即使 ccc12 維持 1",
    "judge": "<code>hy80</code> state 是否由 0 翻轉為 1；翻轉即為 miss",
    "deadline": "2026-11-30",
-   "status": "open"
+   "status": "miss",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "hy80 於 asof 2026-11-26 翻為 1（+114bp/3M），在 11/30 期限前。"
   },
   {
    "id": "c010-2",
@@ -340,7 +346,10 @@
    "claim": "AI 價格層本輪讓了就不會馬上回來：gsy150 在 2026-11-30 前不會再由 0 翻回 1（現 +142%），因為 y10_5 與 ccc12 兩盞「緊」的燈都亮著",
    "judge": "<code>gsy150</code> state 是否在 2026-11-30 前由 0 翻為 1；翻回 1 即為 miss",
    "deadline": "2026-11-30",
-   "status": "open"
+   "status": "hit",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "gsy150 至 asof 2026-11-27 仍為 0（+86%），期限內未翻回 1。"
   },
   {
    "id": "c011-2",
@@ -350,7 +359,10 @@
    "claim": "債市已替 Fed 收緊：10/28 FOMC 不升息，聯邦基金利率維持 3.75%",
    "judge": "<code>policy_gap</code> 的 value 在 asof 2026-11-01 讀數的 FF 是否仍為 3.75%；高於 3.75% 即為 miss；2026-11-30 前 asof 未前進則 expired",
    "deadline": "2026-11-30",
-   "status": "open"
+   "status": "expired",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "policy_gap 的 asof 至 11/30 仍停在 2026-10-01，未出現 11-01 讀數。"
   },
   {
    "id": "c012-1",
@@ -360,7 +372,10 @@
    "claim": "信用壓力停在最底層：圖表庫重製的投等 OAS 在 2026-11-30 前不會升破 1%（10/14 為 0.84%），即使 CCC 利差維持在 12% 以上",
    "judge": "圖表庫自行重製的 ICE BofA 投等 OAS 序列，2026-11-30 前任一讀數 ≥1.00% 即為 miss；無對應觸發器，門檻為本期自訂，輔以 <code>hy80</code> state",
    "deadline": "2026-11-30",
-   "status": "open"
+   "status": "hit",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "投等 OAS 期限內最高 0.99%（11-26），未達 1.00%；圖表庫 11/17–11/24 投等只擴 6 基點。"
   },
   {
    "id": "c012-2",
@@ -383,7 +398,10 @@
    "claim": "台股熱度與槓桿脫鉤：twheat 在 2026-11-30 前不會回到 44.2 以上（現 39.5），即使 tw_margin 20 日變化維持正值",
    "judge": "監控庫 <code>twheat</code> 的值；2026-11-30 前任一讀數 >44.2 即為 miss；無對應觸發器，門檻為第 011 期讀數",
    "deadline": "2026-11-30",
-   "status": "open"
+   "status": "hit",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "twheat 10/19 以來最高 39.8，期限內未超過 44.2。"
   },
   {
    "id": "c013-1",
@@ -439,7 +457,10 @@
    "claim": "敘事說 AI 泡沫在破，監控總分不會確認：composite 在 2026-11-30 前不跌破 55（現 61.5）",
    "judge": "監控庫 <code>composite</code>；2026-11-30 前任一讀數 <55 即為 miss；無對應觸發器，門檻為本期自訂",
    "deadline": "2026-11-30",
-   "status": "open"
+   "status": "hit",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "composite 期限內最低 60.5（10/30），未跌破 55；11/30 為 63.3。"
   },
   {
    "id": "c015-2",
@@ -449,7 +470,10 @@
    "claim": "台股去槓桿還沒走完：tw_margin 20 日變化在 2026-11-30 前的最後一筆讀數仍為負值（現 -16.2%）",
    "judge": "監控庫 <code>tw_margin</code> 的 20 日變化；2026-11-30 前最後一筆讀數 ≥0 即為 miss；無對應觸發器，門檻為本期自訂",
    "deadline": "2026-11-30",
-   "status": "open"
+   "status": "hit",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "tw_margin 20 日變化期限前最後一筆 −31.0%（asof 2026-11-27），仍為負值。"
   },
   {
    "id": "c016-1",
@@ -482,7 +506,10 @@
    "claim": "10 年期這次守得住 5%：y10_5 在 2026-12-31 前不會由 1 翻回 0（現 5.10%），因為推升它的是實質利率與短端升息定價，不是通膨預期",
    "judge": "<code>y10_5</code> state；2026-12-31 前任一讀數由 1 翻為 0 即為 miss",
    "deadline": "2026-12-31",
-   "status": "open"
+   "status": "miss",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "y10_5 於 asof 2026-11-25 由 1 翻為 0（4.85%）。"
   },
   {
    "id": "c017-1",
@@ -492,7 +519,10 @@
    "claim": "信用壓力會在年底前擴散到高收益整體：hy80 在 2026-12-31 前由 0 翻為 1（現 +77bp/3M），即使 y10_5 熄燈",
    "judge": "<code>hy80</code> state；2026-12-31 前任一讀數翻為 1 即為 hit，未翻即為 miss",
    "deadline": "2026-12-31",
-   "status": "open"
+   "status": "hit",
+   "closed": "2026-11-30",
+   "closedIssue": 18,
+   "closeNote": "hy80 於 asof 2026-11-26 由 0 翻為 1（+114bp/3M）。"
   },
   {
    "id": "c017-2",
@@ -512,6 +542,36 @@
    "claim": "台股熱度去槓桿後回不來：twheat 在 2026-12-31 前不會回到 30.6 以上（現 21.4）",
    "judge": "監控庫 <code>twheat</code> 的值；2026-12-31 前任一讀數 >30.6 即為 miss；無對應觸發器，門檻為第 016 期讀數",
    "deadline": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "id": "c018-1",
+   "opened": "2026-11-30",
+   "issue": 18,
+   "kind": "watch",
+   "claim": "長端不跟短端走：y10_5 在 2026-12-31 前不會由 0 翻回 1（現 4.85%），即使 12/09 FOMC 升息一碼",
+   "judge": "<code>y10_5</code> state；2026-12-31 前任一讀數翻為 1 即為 miss",
+   "deadline": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "id": "c018-2",
+   "opened": "2026-11-30",
+   "issue": 18,
+   "kind": "divergence",
+   "claim": "信用不認股價的帳：hy80 在 2026-12-31 前不會由 1 翻回 0（現 +114bp/3M），即使那指續彈",
+   "judge": "<code>hy80</code> state；2026-12-31 前任一讀數由 1 翻為 0 即為 miss",
+   "deadline": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "id": "c018-3",
+   "opened": "2026-11-30",
+   "issue": 18,
+   "kind": "divergence",
+   "claim": "算力需求端撐得住：Q4 財報後 cloudrev 的第一筆新讀數仍 ≥ +45%（現 +63.3%，asof 2026-10-29）",
+   "judge": "監控庫 <code>cloudrev</code> 第一筆 asof 晚於 2026-12-31 的讀數；<+45% 即為 miss；2027-02-28 前未更新則 expired；無對應觸發器，門檻沿用 c004-2",
+   "deadline": "2027-02-28",
    "status": "open"
   }
  ]
