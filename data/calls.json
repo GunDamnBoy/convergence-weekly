@@ -552,7 +552,10 @@
    "claim": "長端不跟短端走：y10_5 在 2026-12-31 前不會由 0 翻回 1（現 4.85%），即使 12/09 FOMC 升息一碼",
    "judge": "<code>y10_5</code> state；2026-12-31 前任一讀數翻為 1 即為 miss",
    "deadline": "2026-12-31",
-   "status": "open"
+   "status": "miss",
+   "closed": "2026-12-07",
+   "closedIssue": 19,
+   "closeNote": "y10_5 在 asof 2026-12-03 讀數 5.08% 翻回 1，早於 12/31 期限；長端由實質利率推升，短端沒動"
   },
   {
    "id": "c018-2",
@@ -572,6 +575,36 @@
    "claim": "算力需求端撐得住：Q4 財報後 cloudrev 的第一筆新讀數仍 ≥ +45%（現 +63.3%，asof 2026-10-29）",
    "judge": "監控庫 <code>cloudrev</code> 第一筆 asof 晚於 2026-12-31 的讀數；<+45% 即為 miss；2027-02-28 前未更新則 expired；無對應觸發器，門檻沿用 c004-2",
    "deadline": "2027-02-28",
+   "status": "open"
+  },
+  {
+   "id": "c019-1",
+   "opened": "2026-12-07",
+   "issue": 19,
+   "kind": "divergence",
+   "claim": "AI 信用與大盤信用分家：Oracle 2055 長債殖利率在 2026-12-31 前不會回到 8.0% 以下（現 8.92%），即使高收益利差續收",
+   "judge": "監控庫 <code>orclbond</code> 的值；2026-12-31 前任一讀數 <8.0% 即為 miss；無對應觸發器",
+   "deadline": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "id": "c019-2",
+   "opened": "2026-12-07",
+   "issue": 19,
+   "kind": "divergence",
+   "claim": "非農轉負讓聯準會 12/09 升一碼後 1 月不再升：2027 年 1 月 FOMC 後的聯邦基金利率仍 ≤ 4.13%",
+   "judge": "<code>policy_gap</code> 第一筆 asof 晚於 2027-02-01 的 FF 讀數；>4.13% 即為 miss；2027-02-28 前 asof 未前進則 expired",
+   "deadline": "2027-02-28",
+   "status": "open"
+  },
+  {
+   "id": "c019-3",
+   "opened": "2026-12-07",
+   "issue": 19,
+   "kind": "divergence",
+   "claim": "非農轉負翻不了 Sahm：sahm05 在 2027-01-31 前不會由 0 翻為 1（現 -0.03pp），因為失業率被勞動力萎縮壓低",
+   "judge": "<code>sahm05</code> state；2027-01-31 前任一讀數翻為 1 即為 miss",
+   "deadline": "2027-01-31",
    "status": "open"
   }
  ]

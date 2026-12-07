@@ -1,8 +1,30 @@
 {
- "updated": "2026-11-30T08:22:05+00:00",
- "updatedLabel": "11/30 16:22",
- "count": 18,
+ "updated": "2026-12-07T08:18:17+00:00",
+ "updatedLabel": "12/7 16:18",
+ "count": 19,
  "days": [
+  {
+   "date": "2026-12-07",
+   "issue": 19,
+   "label": "第 019 期 · 2026 年 12 月 7 日",
+   "short": "12/7",
+   "headline": "<code>y10_5</code> 重新亮燈，我輸掉 c018-1；信用反而回來了（高收益 3.48%、CCC 一週收 59 基點）。壓力換到 AI 需求端：OpenAI 營收卡住、GPU 租價首跌、模型七週降價兩成，而監控庫的需求格還停在 10 月",
+   "quantVer": "v2",
+   "composite": 61.5,
+   "dims": {
+    "L1": 48.8,
+    "L2": 83.6,
+    "L3": 50.6
+   },
+   "quadrant": {
+    "heat": 66.2,
+    "support": 49.4
+   },
+   "trigLit": 5,
+   "twHeat": 27.3,
+   "stage": 2.9,
+   "file": "data/2026-12-07.json"
+  },
   {
    "date": "2026-11-30",
    "issue": 18,

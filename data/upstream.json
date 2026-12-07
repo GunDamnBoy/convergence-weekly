@@ -44,6 +44,7 @@
   }
  ],
  "indicators": [
+  "adopt_pace",
   "cape",
   "capexocf",
   "ccc",
