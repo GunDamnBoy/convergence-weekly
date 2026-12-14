@@ -532,7 +532,10 @@
    "claim": "這一輪是融資收縮不是違約：監控庫 stage 第 6 項（弱資質主體信用事件）在 2026-12-31 前不會點亮，即使 ccc12 維持 1",
    "judge": "監控庫 <code>stage</code> checklist 第 6 項 state；2026-12-31 前由 0 變為點亮（含半格）即為 miss；無對應觸發器，判準取監控庫 checklist",
    "deadline": "2026-12-31",
-   "status": "open"
+   "status": "miss",
+   "closed": "2026-12-14",
+   "closedIssue": 20,
+   "closeNote": "stage 第 6 項在 2026-12-13 重看時由 0 升為半格（Nscale 停工、延後付款給供應商），早於 12/31 期限；裁判寫明含半格即為 miss"
   },
   {
    "id": "c017-3",
@@ -604,6 +607,36 @@
    "kind": "divergence",
    "claim": "非農轉負翻不了 Sahm：sahm05 在 2027-01-31 前不會由 0 翻為 1（現 -0.03pp），因為失業率被勞動力萎縮壓低",
    "judge": "<code>sahm05</code> state；2027-01-31 前任一讀數翻為 1 即為 miss",
+   "deadline": "2027-01-31",
+   "status": "open"
+  },
+  {
+   "id": "c020-1",
+   "opened": "2026-12-14",
+   "issue": 20,
+   "kind": "watch",
+   "claim": "信用壓力不會在年底前退：高收益 OAS 在 2026-12-31 前升破今年高點 3.77%（現 3.76%），即使高盛預期年底戰術性收窄",
+   "judge": "監控庫 <code>hyoas</code> 的值；2026-12-31 前任一讀數 >3.77% 即為 hit，否則 miss；無對應觸發器（<code>hy80</code> 看的是 3 個月變化不是水位）",
+   "deadline": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "id": "c020-2",
+   "opened": "2026-12-14",
+   "issue": 20,
+   "kind": "verdict",
+   "claim": "長端不再替央行背書：y10_5 在 2026-12-31 前不會由 0 翻回 1（現 4.93%），即使 ECB、英國央行、日銀 12/17–18 齊升",
+   "judge": "<code>y10_5</code> state；2026-12-31 前任一讀數由 0 翻為 1 即為 miss",
+   "deadline": "2026-12-31",
+   "status": "open"
+  },
+  {
+   "id": "c020-3",
+   "opened": "2026-12-14",
+   "issue": 20,
+   "kind": "watch",
+   "claim": "Nscale 是單點不是連鎖：監控庫 stage 第 6 項（弱資質主體信用事件）在 2027-01-31 前不會由半格升為整格",
+   "judge": "監控庫 <code>stage</code> checklist 第 6 項；2027-01-31 前由半格升為整格（點亮）即為 miss；無對應觸發器",
    "deadline": "2027-01-31",
    "status": "open"
   }

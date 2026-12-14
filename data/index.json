@@ -1,8 +1,30 @@
 {
- "updated": "2026-12-07T08:18:17+00:00",
- "updatedLabel": "12/7 16:18",
- "count": 19,
+ "updated": "2026-12-14T08:19:10+00:00",
+ "updatedLabel": "12/14 16:19",
+ "count": 20,
  "days": [
+  {
+   "date": "2026-12-14",
+   "issue": 20,
+   "label": "第 020 期 · 2026 年 12 月 14 日",
+   "short": "12/14",
+   "headline": "Nscale 停工把 <code>stage</code> 推進第三階段，我輸掉 c017-2；信用壓力從 CCC 往上爬到 BB（高收益 3.76%，離今年高點 1 基點）。同一週 <code>cpi4</code>、<code>y10_5</code> 雙雙熄燈：央行還在升息，債市已經不認通膨了",
+   "quantVer": "v2",
+   "composite": 61.5,
+   "dims": {
+    "L1": 46.9,
+    "L2": 84.8,
+    "L3": 51.3
+   },
+   "quadrant": {
+    "heat": 65.8,
+    "support": 48.7
+   },
+   "trigLit": 3,
+   "twHeat": 21.2,
+   "stage": 3.0,
+   "file": "data/2026-12-14.json"
+  },
   {
    "date": "2026-12-07",
    "issue": 19,
