@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Schibsted+Grotesk:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@900&family=Bodoni+Moda:opsz,wght@6..96,500&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffd23f'/%3E%3Cpath d='M8 21 L14 12 L18 17 L24 9' stroke='%230b0b0b' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -190,8 +190,13 @@ footer b{color:var(--mid)}
 code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:12.5px}
 .load{padding:60px 16px;text-align:center;color:var(--lite)}
 </style>
+<link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="skin.css?v=1"><meta name="theme-color" content="#ffe16b">
 </head>
 <body>
+<!-- 2026-12-30 改版：首屏「五股線」。stage.css、stage.js 是共用鏡頭，scene.js 是造型，skin.css 是下半頁外觀 -->
+<section class="s-stage" aria-label="本期的五股線"><div class="s-view k-hero" id="sview"><canvas role="img" aria-label="五股線由左往右走，說同一件事的地方擰成一股，看法相反的地方分開。"></canvas></div>
+<div class="s-steps" id="steps"><div class="s-step" data-k="hero"><div class="s-top"><span class="s-mark">主題匯流訊號報</span><nav id="nav"></nav></div>
+<h2 class="s-h1" id="h1"><span>讀取中</span></h2><div class="s-ld"><p><span id="lead"></span><small id="date"></small></p><div class="s-big"><b class="s-n" id="big">—</b><span id="bigt">期，每週一出刊</span></div></div></div></div></section>
 <div id="app"><div class="load">載入中⋯</div></div>
 
 <script>
@@ -524,7 +529,7 @@ async function load(file, index, ledger){
         if(b.getAttribute('aria-current') === 'true') return;
         history.pushState(null, '', '#' + b.dataset.date);
         load(b.dataset.file, index, ledger);
-        window.scrollTo({top:0, behavior:'smooth'});
+        app.scrollIntoView({behavior:'smooth'});   // 換期別時留在報告，不回首屏
       }));
     const sel = app.querySelector('#olderSel');
     if(sel) sel.addEventListener('change', () => {
@@ -553,5 +558,8 @@ async function load(file, index, ledger){
   }
 })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="stage.js?v=1"></script>
+<script src="scene.js?v=1"></script>
 </body>
 </html>
