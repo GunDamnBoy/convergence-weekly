@@ -6,7 +6,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800;900&family=Noto+Serif+TC:wght@900&family=Bodoni+Moda:opsz,wght@6..96,500&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>主題匯流訊號報</title>
+<title>合流 Confluence｜主題匯流週報</title>
+<meta name="apple-mobile-web-app-title" content="合流">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3CclipPath id='c'%3E%3Crect width='64' height='64' rx='14'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M0 0h64v64H0z' fill='%23ffd23f'/%3E%3Cg fill='none' stroke-width='7' stroke-linecap='round'%3E%3Cpath d='M5 13c20 0 20 38 54 38' stroke='%232a1a00'/%3E%3Cpath d='M5 51c20 0 20-38 54-38' stroke='%23d2520a'/%3E%3Cpath d='M5 32h54' stroke='%238a6a00'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 /* KB 設計系統 v1（2026-12-01，比照「三庫合一晨報」；本站站色 黃 #ffd23f）
@@ -190,12 +191,12 @@ footer b{color:var(--mid)}
 code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:12.5px}
 .load{padding:60px 16px;text-align:center;color:var(--lite)}
 </style>
-<link rel="stylesheet" href="stage.css?v=1"><link rel="stylesheet" href="skin.css?v=1"><meta name="theme-color" content="#ffe16b">
+<link rel="stylesheet" href="stage.css?v=2"><link rel="stylesheet" href="skin.css?v=1"><meta name="theme-color" content="#ffe16b">
 </head>
 <body>
 <!-- 2026-12-30 改版：首屏「五股線」。stage.css、stage.js 是共用鏡頭，scene.js 是造型，skin.css 是下半頁外觀 -->
 <section class="s-stage" aria-label="本期的五股線"><div class="s-view k-hero" id="sview"><canvas role="img" aria-label="五股線由左往右走，說同一件事的地方擰成一股，看法相反的地方分開。"></canvas></div>
-<div class="s-steps" id="steps"><div class="s-step" data-k="hero"><div class="s-top"><span class="s-mark">主題匯流訊號報</span><nav id="nav"></nav></div>
+<div class="s-steps" id="steps"><div class="s-step" data-k="hero"><div class="s-top"><span class="s-mark">合流 <i>Confluence</i><small>主題匯流週報</small></span><nav id="nav"></nav></div>
 <h2 class="s-h1" id="h1"><span>讀取中</span></h2><div class="s-ld"><p><span id="lead"></span><small id="date"></small></p><div class="s-big"><b class="s-n" id="big">—</b><span id="bigt">期，每週一出刊</span></div></div></div></div></section>
 <div id="app"><div class="load">載入中⋯</div></div>
 
@@ -437,7 +438,7 @@ function renderIssue(d, index){
   const kpi = kc.length ? `<div class="kpi">${kc.map(k => `<div><small>${k[0]}</small><b>${k[1]}</b><em>${k[2]}</em></div>`).join('')}</div>` : '';
 
   let h = `<div class="top"><div class="wrap">
-      <div class="kicker">主題匯流訊號報</div>
+      <div class="kicker">合流 Confluence｜主題匯流週報</div>
       <h1>${S(d.headline)}</h1>
       <div class="meta">${esc(d.label)}　·　${esc(d.stamp)}<br>
         量化涵蓋 <b>${esc(d.range.quant)}</b>　·　敘事涵蓋 <b>${esc(d.range.narrative)}</b></div>
@@ -478,8 +479,8 @@ function renderIssue(d, index){
 
   h += `<footer>
       <b>資料來源與方法</b><br>
-      四個公開資料集自動比對產生：投顧知識庫（advisory-knowledge-hub）、節目知識庫（podcast-knowledge-digest）、AI 泡沫監控（ai-bubble-monitor）、每日五圖（chart-of-the-day）。敘事側佐證逐字取自實際卡片、集數標題或當日交叉觀察，未經改寫；量化側數值直接取自 <code>data.json</code> 與圖表的重製序列。<br>
-      前三庫在產生階段互不引用。<b>每日五圖的選題取自投顧知識庫，因此它與投顧側不算兩個獨立來源</b>——它在本報中的角色是量化側的第二個裁判：只有它自行重製的數字（Yahoo／FRED）才被當成證據。<br><br>
+      四個公開資料集自動比對產生：星圖（財經新聞日報）、弦外（財經節目日報）、張力（AI 泡沫監測）、顯影（chart-of-the-day）。敘事側佐證逐字取自實際卡片、集數標題或當日交叉觀察，未經改寫；量化側數值直接取自 <code>data.json</code> 與圖表的重製序列。<br>
+      前三庫在產生階段互不引用。<b>顯影的選題取自星圖，因此它與投顧側不算兩個獨立來源</b>——它在本報中的角色是量化側的第二個裁判：只有它自行重製的數字（Yahoo／FRED）才被當成證據。<br><br>
       <b>本期方法</b>：${S(d.about.method)}<br><br>
       <b>執行紀錄</b>：${S(d.about.run)}
       ${d.gaps && d.gaps.length ? `<div class="warn"><b>本期發現的資料缺口</b>
