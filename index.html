@@ -206,7 +206,20 @@ code{background:var(--soft);padding:1px 5px;border-radius:3px;font-size:12.5px}
 // 沒有任何人看過——先全部跳脫，再放行白名單標籤 <b>/<code>/<br>。
 const esc = s => String(s == null ? '' : s)
   .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const S = s => esc(s)
+/* 證據文字裡的系統代碼換成中文名稱。只改畫面，不改 data/*.json（verify.py 靠代碼比對） */
+const TERMS = {y10_5:'美債 10 年觸發器',hy80:'高收益債利差觸發器',cpi4:'CPI 觸發器',policy_gap:'政策利率觸發器',gsy150:'半導體兩年漲幅觸發器',ccc12:'CCC 利差觸發器',sahm05:'失業率觸發器',megaipo:'巨型 IPO 觸發器',
+  twheat:'台股熱度',hyoas:'高收益債利差',ccc:'CCC 級利差',cloudrev:'三大雲業務營收年增',tw_margin:'台股融資餘額',stage:'泡沫階段',capexocf:'資本支出占營運現金流',l1:'L1 市場與情緒',l2:'L2 資金與信用',l3:'L3 基本面兌現',
+  fcf:'五大雲廠自由現金流',soxmom:'半導體相對動能',weakcredit:'弱資質信用',orclbond:'甲骨文長債殖利率',tw_rev:'台股月營收',dnagap:'折舊與營收成長差',volchg:'波動率一年變化',tokens:'Token 用量與單價',rpo:'合約儲備',circular:'循環融資強度',debt:'五大雲廠長期債務',
+  composite:'綜合泡沫溫度',gsy_runup:'半導體兩年漲幅',gsy_accel:'半導體漲幅加速度',vc:'創投與 IPO 熱度',nvdape:'輝達本益比',tsmc_weight:'台積電占大盤比重',margin_keeprate:'融資維持率',senti:'情緒與投機溫度',tw_export:'台灣出口',tw_daytrade:'台股當沖占比',mag7:'七巨頭占標普比重',
+  tsmc_pe:'台積電本益比',odm_pe:'伺服器代工本益比',credit_turnover:'信用交易周轉率',tsmc_200dma:'台積電距 200 日線',narrative:'泡沫敘事熱度',cape:'席勒本益比',adopt_pace:'企業 AI 採用速度',twii_pos:'加權指數一年位置',short_ratio:'券資比',lit:'亮燈數',trigLit:'亮燈數'};
+const ZN = {red:'紅燈',orange:'橘燈',yellow:'黃燈',green:'綠燈'};
+function term(s){
+  return String(s == null ? '' : s)
+    .replace(/<code>([a-z0-9_]+)<\/code>/gi, (m, k) => TERMS[k] || m)
+    .replace(/^(指標|觸發器) /, '').replace(/、state 1/g, '、已亮').replace(/、state 0/g, '、未亮').replace(/、zone (red|orange|yellow|green)/g, (m, z) => '、' + ZN[z])
+    .replace(/、score ([\d.]+)/g, '、分數 $1').replace(/、asof /g, '，資料日 ');
+}
+const S = s => esc(term(s))
   .replace(/&lt;(\/?)b&gt;/g,'<$1b>')
   .replace(/&lt;(\/?)code&gt;/g,'<$1code>')
   .replace(/&lt;br\s*\/?&gt;/g,'<br>');
@@ -339,6 +352,8 @@ function renderTriggers(tg){
     <details><summary>未觸發的 ${dark.length} 條</summary>
     <ul class="trig">${dark.map(trigLi).join('')}</ul></details>`;
 }
+/* 上一期的三層數值，由 load() 依期別填入。資料裡的 delta 是對 2026 年 8 月改版起點，不是對上期 */
+let PREV = null;
 function renderQuant(q){
   if(!q) return '';
   // schemaVer 標的是「這期讀到的監控庫是哪個架構」：v1＝六維 D1–D6，v2＝三層 L1–L3。
@@ -348,12 +363,13 @@ function renderQuant(q){
     // 最小寬度是無條件的安全網（值為 0 時長條不會整條消失）；
     // zeroish 只負責把長條改成灰色，表示「這一維目前接近 0，不要當成訊號」。
     const w = Math.max(d.v, 1.2);
-    return `<tr title="${d.name} ${d.v}，本期變動 ${fmtDelta(d.delta)}">
+    const pv = PREV && PREV[d.id] != null ? Math.round((d.v - PREV[d.id])*10)/10 : null;
+    return `<tr title="${d.name} ${d.v}，較上期 ${fmtDelta(pv)}，較改版起點 ${fmtDelta(d.delta)}">
       <td class="lab">${d.emph ? '<b>'+esc(d.name)+'</b>' : esc(d.name)}
         <small>權重 ${esc(d.w)}｜${S(d.note)}</small></td>
       <td class="bar"><div class="track">
         <div class="fill${d.zeroish ? ' z' : ''}" style="width:${w}%"></div></div></td>
-      <td class="val"><b>${d.v.toFixed(1)}</b><br>${fmtDelta(d.delta)}</td>
+      <td class="val"><b>${d.v.toFixed(1)}</b><br>${fmtDelta(pv)}</td>
     </tr>`;
   }).join('');
   return `<div class="panel">
@@ -374,7 +390,7 @@ function renderQuant(q){
       </div>` : ''}
     ${renderTriggers(q.triggers)}
     <div class="ctitle">${v2 ? '三個層次（依資料更新頻率分層）' : '六個維度'}</div>
-    <div class="csub">數值為 0–100 熱度，越高越熱。長條長度即為數值；右欄為本期變動。${
+    <div class="csub">數值為 0–100 熱度，越高越熱。長條長度即為數值；右欄是和上一期相比的變動。${
       v2 ? '' : '<br><b>本期為 2026-08-04 改版前的舊架構（六維）</b>，與之後的三層不可直接比較。'}</div>
     <table class="bars">${rows}</table>
     ${q.callout ? `<div class="call" style="margin-top:22px">
@@ -479,12 +495,12 @@ function renderIssue(d, index){
 
   h += `<footer>
       <b>資料來源與方法</b><br>
-      四個公開資料集自動比對產生：星圖（財經新聞日報）、弦外（財經節目日報）、張力（AI 泡沫監測）、顯影（chart-of-the-day）。敘事側佐證逐字取自實際卡片、集數標題或當日交叉觀察，未經改寫；量化側數值直接取自 <code>data.json</code> 與圖表的重製序列。<br>
+      四個公開資料集自動比對產生：星圖（財經新聞日報）、弦外（財經節目日報）、張力（AI 泡沫監測）、顯影（市場圖表日報）。敘事側佐證逐字取自實際卡片、集數標題或當日交叉觀察，未經改寫；量化側數值直接取自 <code>data.json</code> 與圖表的重製序列。<br>
       前三庫在產生階段互不引用。<b>顯影的選題取自星圖，因此它與投顧側不算兩個獨立來源</b>——它在本報中的角色是量化側的第二個裁判：只有它自行重製的數字（Yahoo／FRED）才被當成證據。<br><br>
       <b>本期方法</b>：${S(d.about.method)}<br><br>
-      <b>執行紀錄</b>：${S(d.about.run)}
+      <details><summary style="cursor:pointer">執行紀錄與資料缺口（維護用）</summary><p>${S(d.about.run)}</p>
       ${d.gaps && d.gaps.length ? `<div class="warn"><b>本期發現的資料缺口</b>
-        <ul>${d.gaps.map(g => `<li>${S(g)}</li>`).join('')}</ul></div>` : ''}
+        <ul>${d.gaps.map(g => `<li>${S(g)}</li>`).join('')}</ul></div>` : ''}</details>
       <br>每週一發布（台北）　·　歷史全部保留　·　本期發布 ${esc(index.updatedLabel)}
     </footer></div>`;
   return h;
@@ -517,7 +533,9 @@ async function load(file, index, ledger){
   app.innerHTML = '<div class="load">載入中⋯</div>';
   try{
     const d = await getJSON(file);
-    let html = renderIssue(d, index);
+    const at = index.days.findIndex(i => i.date === d.date), now = index.days[at] || {}, prev = index.days.slice(at + 1).find(i => i.dims && i.quantVer === now.quantVer);
+    PREV = at >= 0 && prev ? prev.dims : null;
+    let html = (at > 0 ? `<p class="cap" style="margin:0 0 14px">你在看第 ${esc(d.issue)} 期。上方首屏和跨期趨勢固定顯示最新一期（第 ${esc(index.days[0].issue)} 期）。</p>` : '') + renderIssue(d, index);
     // 記分板插在本期判斷之後
     const scoreHtml = renderScore(ledger);
     if(scoreHtml){
@@ -534,7 +552,10 @@ async function load(file, index, ledger){
       }));
     const sel = app.querySelector('#olderSel');
     if(sel) sel.addEventListener('change', () => {
-      if(sel.value) load(sel.value, index, ledger);
+      if(!sel.value) return;
+      const x = index.days.find(i => i.file === sel.value);
+      if(x) history.pushState(null, '', '#' + x.date);
+      load(sel.value, index, ledger);
     });
   }catch(e){
     app.innerHTML = '<div class="load">讀取失敗：' + esc(e.message) + '</div>';
@@ -561,6 +582,6 @@ async function load(file, index, ledger){
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="stage.js?v=2"></script>
-<script src="scene.js?v=2"></script>
+<script src="scene.js?v=3"></script>
 </body>
 </html>
